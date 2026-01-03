@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    <title>Confirmar Recebimento</title>
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+
+    <div class="card shadow p-4" style="max-width: 500px; width: 100%;">
+        
+        <h3 class="text-center mb-3">Confirmar Recebimento</h3>
+
+        <p><strong>Ferramenta:</strong> {{ ferramenta.nome }}</p>
+        <p><strong>Locador:</strong> {{ locador.nome }}</p>
+
+        <form action="{{ url_for('confirmar_recebimento', aluguel_id=aluguel.id) }}" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">Comentário (opcional):</label>
+                <textarea name="comentario" class="form-control" rows="3"
+                          placeholder="Descreva o estado da ferramenta, problemas, etc."></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Foto da ferramenta (opcional):</label>
+                <input type="file" name="foto" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-2">
+                Confirmar que recebi a ferramenta
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

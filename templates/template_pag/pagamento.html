@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-icon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
+
+    <link rel="stylesheet" href="{{url_for('static' , filename= 'css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{url_for('static' , filename= 'css/templatemo.css') }}">
+    <link rel="stylesheet" href="{{url_for('static' , filename= 'css/custom.css') }}">
+
+    <!-- Load fonts style after rendering the layout styles -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="{{url_for('static' , filename= 'css/fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{url_for('static' , filename= 'css/style.css') }}">
+
+  <title>Pagamento - {{ ferramenta.nome }}</title>
+</head>
+<body>
+
+
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+
+    <h4 class="text-center mb-3">Pagamento via PIX (simulado)</h4>
+    <p class="text-center mb-1"><strong>Ferramenta:</strong> {{ ferramenta.nome }}</p>
+    <p class="text-center mb-3"><strong>Dias:</strong> {{ aluguel.dias }}</p>
+    <p class="text-center mb-3"><strong>Valor total:</strong> R$ {{ '%.2f'|format(aluguel.valor_total) }}</p>
+    
+  <div class="text-center">
+    <p>Escaneie o QR Code abaixo com outro celular (simulado):</p>
+    <img src="data:image/png;base64,{{ qr_code }}" 
+                 alt="QR Code" 
+                 class="img-fluid"
+                 style="max-width: 200px;">
+  </div>
+    <form method="POST" action="{{ url_for('pagamento', aluguel_id=aluguel.id) }}">
+    <button type="submit" class="btn btn-primary mt-3 w-100">
+        Confirmar pagamento
+    </button>
+</form>
+
+  </div>
+</body>
+</html>
